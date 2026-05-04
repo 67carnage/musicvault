@@ -1,0 +1,60 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type SongView = 
+ record {
+   album: text;
+   artist: text;
+   coverArt: opt ExternalBlob;
+   duration: opt text;
+   id: SongId;
+   lyrics: text;
+   name: text;
+ };
+type SongId = nat;
+type ExternalBlob = blob;
+type EditSongArgs = 
+ record {
+   album: text;
+   artist: text;
+   duration: opt text;
+   id: SongId;
+   name: text;
+ };
+type AddSongArgs = 
+ record {
+   album: text;
+   artist: text;
+   duration: opt text;
+   name: text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  addSong: (args: AddSongArgs) -> (SongId);
+  deleteSong: (id: SongId) -> (bool);
+  editSong: (args: EditSongArgs) -> (bool);
+  getPlayerBackground: () -> (opt ExternalBlob) query;
+  getSong: (id: SongId) -> (opt SongView) query;
+  listSongs: () -> (vec SongView) query;
+  setCoverArt: (id: SongId, coverArt: ExternalBlob) -> (bool);
+  setLyrics: (id: SongId, lyrics: text) -> (bool);
+  setPlayerBackground: (background: ExternalBlob) -> ();
+}

@@ -1,0 +1,25 @@
+// Version: 1.0.0
+type ExternalBlob__671167343 = Blob;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type SongId__409072347 = Nat;
+type Song__150223167 =
+  {
+    var album : Text;
+    var artist : Text;
+    var coverArt : ?ExternalBlob__671167343;
+    var duration : ?Text;
+    id : SongId__409072347;
+    var lyrics : Text;
+    var name : Text
+  };
+actor {
+  stable var nextId : Nat;
+  stable var playerBackground : ?ExternalBlob__671167343;
+  stable songs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Song__150223167]];
+      var elementIndex : Nat__490723111
+    }
+};

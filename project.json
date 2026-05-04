@@ -1,0 +1,22 @@
+{
+  "overview": "A music library management app where users can add songs, edit details like name, artist, and album, add lyrics, upload custom cover art and player backgrounds. Clean and simple interface for organizing your music collection.",
+  "features": [
+    "Add and edit songs with name, artist, album details",
+    "Upload custom cover art per song",
+    "Add and view lyrics for any song",
+    "Customizable player background image",
+    "Visual music player with song info display",
+    "Search and filter your song library",
+    "Simple and clean interface"
+  ],
+  "category": "productivity",
+  "tags": [
+    "music",
+    "library",
+    "songs",
+    "lyrics",
+    "player",
+    "media"
+  ],
+  "last_updated": "2026-05-04T20:37:04.724Z"
+}
